@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Grocery Price Checker</string>
+    <string name="title_activity_main">Grocery Price Checker</string>
+    <string name="package_name">com.boloycjay.pricechecker</string>
+    <string name="custom_url_scheme">com.boloycjay.pricechecker</string>
+</resources>
