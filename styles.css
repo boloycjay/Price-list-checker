@@ -193,13 +193,20 @@ h1 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -.8px; }
   align-items: center;
   gap: 14px;
   min-height: 96px;
+  width: 100%;
   padding: 16px 18px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--white);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   box-shadow: var(--shadow);
-  transition: background-color .2s;
+  transition: background-color .2s, border-color .2s;
 }
+.summary-card:hover { background: var(--surface-hover); }
+.summary-card:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 .summary-icon { display: grid; flex: 0 0 46px; width: 46px; height: 46px; place-items: center; border-radius: 11px; }
 .summary-icon svg { width: 24px; height: 24px; }
 .total-icon { color: var(--green); background: var(--green-light); }

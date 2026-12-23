@@ -79,36 +79,41 @@
     </header>
 
     <section class="summary-row" aria-label="Inventory summary">
-      <article class="summary-card">
+      <button class="summary-card" type="button" data-summary-action="products" title="Show all products">
         <span class="summary-icon total-icon">
           <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-8 2v4"/></svg>
         </span>
         <span class="summary-copy"><span>Total products</span><strong id="totalProducts">0</strong></span>
-      </article>
-      <article class="summary-card">
+        <span class="sr-only">Show all products</span>
+      </button>
+      <button class="summary-card" type="button" data-summary-action="categories" title="Choose a category filter">
         <span class="summary-icon category-icon">
           <svg viewBox="0 0 24 24"><path d="M4 5h7v7H4zM14 5h6v4h-6zM14 12h6v7h-6zM4 15h7v4H4z"/></svg>
         </span>
         <span class="summary-copy"><span>Categories</span><strong id="totalCategories">0</strong></span>
-      </article>
-      <article class="summary-card">
+        <span class="sr-only">Choose a category to filter products</span>
+      </button>
+      <button class="summary-card" type="button" data-summary-action="average-price" title="Sort from lowest to highest price">
         <span class="summary-icon price-icon">
           <svg viewBox="0 0 24 24"><path d="M12 2v20m5-16H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         </span>
         <span class="summary-copy"><span>Average price</span><strong id="averagePrice">₱0.00</strong></span>
-      </article>
-      <article class="summary-card">
+        <span class="sr-only">Sort products from lowest to highest price</span>
+      </button>
+      <button class="summary-card" type="button" data-summary-action="low-stock" title="Open Stock Alerts">
         <span class="summary-icon stock-icon">
           <svg viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
         </span>
         <span class="summary-copy"><span>Low Stock</span><strong id="lowStockCount">0</strong></span>
-      </article>
-      <article class="summary-card">
+        <span class="sr-only">Open low-stock alerts</span>
+      </button>
+      <button class="summary-card" type="button" data-summary-action="inventory-value" title="Sort by inventory value, highest first">
         <span class="summary-icon value-icon">
           <svg viewBox="0 0 24 24"><path d="M12 2v20m5-16H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         </span>
         <span class="summary-copy"><span>Inventory Value</span><strong id="inventoryValue">₱0.00</strong></span>
-      </article>
+        <span class="sr-only">Sort by inventory value from highest to lowest</span>
+      </button>
     </section>
 
     <section class="products-section" aria-labelledby="productsHeading">
@@ -145,6 +150,7 @@
             <option value="price-desc">Price: High to Low</option>
             <option value="stock-asc">Stock: Low to High</option>
             <option value="stock-desc">Stock: High to Low</option>
+            <option value="value-desc">Value: High to Low</option>
           </select>
           <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
         </label>

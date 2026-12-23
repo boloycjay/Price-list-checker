@@ -40,6 +40,7 @@ const cardsEl = $("cardsView");
 const tableView = $("tableView");
 const shoppingItemsEl = $("shoppingItems");
 const stockAlertItemsEl = $("stockAlertItems");
+const summaryRow = document.querySelector(".summary-row");
 const searchInput = $("searchInput");
 const categoryFilter = $("categoryFilter");
 const sortSelect = $("sortSelect");
@@ -189,6 +190,10 @@ function getVisibleProducts() {
     if (mode === "price-desc") return b.price - a.price;
     if (mode === "stock-asc") return a.stock - b.stock;
     if (mode === "stock-desc") return b.stock - a.stock;
+    if (mode === "value-desc") {
+      const valueDifference = priceInCents(b.price) * b.stock - priceInCents(a.price) * a.stock;
+      return valueDifference || a.name.localeCompare(b.name);
+    }
     return a.name.localeCompare(b.name);
   });
   return result;
@@ -212,6 +217,27 @@ function updateSummary() {
   $("lowStockCount").textContent = lowCount.toLocaleString();
   $("inventoryValue").textContent = formatPrice(inventoryValue);
   $("exportProducts").disabled = products.length === 0;
+}
+
+function activateSummaryAction(action) {
+  if (!["products", "categories", "average-price", "low-stock", "inventory-value"].includes(action)) return;
+
+  selectedIds.clear();
+  if (action === "low-stock") {
+    render();
+    showSection("stock-alerts");
+    return;
+  }
+
+  searchInput.value = "";
+  categoryFilter.value = "all";
+  currentPage = 1;
+  if (action === "average-price") sortSelect.value = "price-asc";
+  if (action === "inventory-value") sortSelect.value = "value-desc";
+
+  showSection("price-list");
+  render();
+  if (action === "categories") categoryFilter.focus();
 }
 
 function updateCategories() {
@@ -785,6 +811,11 @@ $("cancelModal").addEventListener("click", closeModal);
 modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeModal(); });
 
 $("themeToggle").addEventListener("click", toggleTheme);
+
+summaryRow.addEventListener("click", event => {
+  const card = event.target.closest("[data-summary-action]");
+  if (card) activateSummaryAction(card.dataset.summaryAction);
+});
 
 $("importProducts").addEventListener("click", () => {
   importModal.hidden = false;
