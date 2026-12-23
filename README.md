@@ -8,7 +8,7 @@ Open `index.html` in a browser or visit the GitHub Pages site:
 
 https://boloycjay.github.io/Price-list-checker/
 
-Product and shopping-list data are saved in the current browser on the current device. They are not synchronized between devices. The initial products and prices are examples; update them for your store.
+No sample products are preloaded. Add your store's products and prices to get started. Product and shopping-list data are saved in the current browser on the current device and are not synchronized between devices.
 
 ## Deploy
 

@@ -4,21 +4,6 @@
    CSV import, bulk actions, cards view, undo delete.
    ============================================================ */
 
-const seedProducts = [
-  { id: 1, name: "Alaska Evaporated Milk", category: "Dairy", unit: "370 ml", price: 48.5, stock: 24, lowStock: 6 },
-  { id: 2, name: "Bear Brand Powdered Milk", category: "Dairy", unit: "300 g", price: 118, stock: 12, lowStock: 5 },
-  { id: 3, name: "Coca-Cola Original", category: "Beverages", unit: "1.5 L", price: 89, stock: 8, lowStock: 10 },
-  { id: 4, name: "Lucky Me! Pancit Canton", category: "Instant Noodles", unit: "60 g", price: 17.5, stock: 60, lowStock: 15 },
-  { id: 5, name: "Nescafe 3in1 Original", category: "Coffee", unit: "10 sachets", price: 72, stock: 4, lowStock: 6 },
-  { id: 6, name: "Piattos Cheese", category: "Snacks", unit: "85 g", price: 41.5, stock: 30, lowStock: 8 },
-  { id: 7, name: "Silver Swan Soy Sauce", category: "Condiments", unit: "1 L", price: 61.75, stock: 18, lowStock: 5 },
-  { id: 8, name: "Del Monte Tomato Sauce", category: "Canned Goods", unit: "250 g", price: 35.25, stock: 22, lowStock: 6 },
-  { id: 9, name: "Oishi Pillows Chocolate", category: "Snacks", unit: "100 g", price: 32, stock: 0, lowStock: 8 },
-  { id: 10, name: "Safeguard Soap", category: "Personal Care", unit: "130 g", price: 49.5, stock: 40, lowStock: 10 },
-  { id: 11, name: "San Mig Coffee Sugar Free", category: "Coffee", unit: "10 sachets", price: 78, stock: 3, lowStock: 5 },
-  { id: 12, name: "Clover Chips", category: "Snacks", unit: "70 g", price: 28.5, stock: 35, lowStock: 8 }
-];
-
 const storageKey = "grocer-price-checker-products";
 const shoppingListKey = "grocer-price-checker-shopping-list";
 const themeKey = "grocer-price-checker-theme";
@@ -79,7 +64,7 @@ function isValidProduct(p) {
 function loadProducts() {
   try {
     const saved = localStorage.getItem(storageKey);
-    if (saved === null) return seedProducts.map(p => normalizeProduct({ ...p }));
+    if (saved === null) return [];
     const parsed = JSON.parse(saved);
     if (!Array.isArray(parsed)) throw new Error("Saved data is not a list.");
     const seen = new Set();
@@ -90,7 +75,7 @@ function loadProducts() {
     }).map(normalizeProduct);
   } catch (err) {
     console.error("Could not load products:", err);
-    return seedProducts.map(p => normalizeProduct({ ...p }));
+    return [];
   }
 }
 
