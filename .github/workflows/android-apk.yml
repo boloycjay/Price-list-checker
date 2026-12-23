@@ -48,7 +48,9 @@ jobs:
             echo "Android sdkmanager was not found under $sdk_root" >&2
             exit 1
           fi
+          set +o pipefail
           yes | "$sdkmanager_path" --licenses
+          set -o pipefail
           "$sdkmanager_path" "platforms;android-37"
 
       - name: Install dependencies
