@@ -135,17 +135,6 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   padding: 14px 16px;
   border-top: 1px solid var(--line);
 }
-.store-avatar {
-  display: grid;
-  flex: 0 0 34px;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--green-light);
-  color: var(--green);
-}
-.store-avatar svg { width: 18px; height: 18px; }
 .store-copy { display: grid; gap: 2px; min-width: 0; }
 .store-copy strong { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .store-copy span { color: var(--muted); font-size: 10px; }
@@ -443,7 +432,6 @@ tbody tr.selected { background: var(--green-light); }
   .nav-label { display: none; }
   .nav-item { width: 40px; height: 40px; }
   .sidebar-bottom { display: flex; padding: 6px; border: 0; margin: 0; }
-  .store-avatar { display: none; }
   .toggle-theme { width: 40px; min-height: 40px !important; }
   .main { margin-left: 0; padding: 14px 12px 22px; }
   .page-header { min-height: 90px; }
