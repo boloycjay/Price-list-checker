@@ -39,11 +39,17 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses
-
-      - name: Install Android SDK platform
-        run: sdkmanager "platforms;android-37"
+      - name: Accept licenses and install Android SDK platform
+        shell: bash
+        run: |
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          sdkmanager_path="$(find "$sdk_root/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
+          if [ -z "$sdkmanager_path" ]; then
+            echo "Android sdkmanager was not found under $sdk_root" >&2
+            exit 1
+          fi
+          yes | "$sdkmanager_path" --licenses
+          "$sdkmanager_path" "platforms;android-37"
 
       - name: Install dependencies
         run: npm ci
