@@ -1,0 +1,11 @@
+{
+  "name": "Grocery Price Checker",
+  "short_name": "Price Checker",
+  "description": "Tablet-optimized grocery price list management with stock tracking, shopping list, and CSV import/export.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f9f7",
+  "theme_color": "#2d5a2f",
+  "icons": []
+}

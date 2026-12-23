@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2d5a2f">
+  <meta name="description" content="Grocery Price Checker - Tablet-optimized price list management">
+  <title>Grocery Price Checker</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Price Checker">
+</head>
+<body>
+  <aside class="sidebar" role="navigation" aria-label="Main navigation">
+    <a class="brand" href="#" aria-label="Grocery home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 9h16l-1.5 10h-13L4 9Zm3-4h10l1 4H6l1-4Z"/><path d="M8 22h.01M16 22h.01"/></svg>
+      </span>
+      <span>Grocery Price Checker</span>
+    </a>
+
+    <nav class="nav" aria-label="Sections">
+      <span class="nav-label">MENU</span>
+      <a class="nav-item active" href="#price-list" data-section="price-list">
+        <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM14 4h6v4h-6zM14 11h6v9h-6zM4 14h7v6H4z"/></svg>
+        <span>Price List</span>
+        <kbd class="nav-shortcut">1</kbd>
+      </a>
+      <a class="nav-item" href="#shopping-list" data-section="shopping-list">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h10.9l2-8H6M9 20h.01M17 20h.01M9 18h8"/></svg>
+        <span>Shopping List</span>
+        <kbd class="nav-shortcut">2</kbd>
+      </a>
+      <a class="nav-item" href="#stock-alerts" data-section="stock-alerts">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+        <span>Stock Alerts</span>
+        <kbd class="nav-shortcut">3</kbd>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="store-avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5l-2 6Zm2 0v10h14V10M9 20v-6h6v6"/></svg>
+      </div>
+      <div class="store-copy"><strong>My Grocery</strong><span>Store manager</span></div>
+      <span class="status-dot" title="Local data"></span>
+      <button class="toggle-theme button button-secondary" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme (T)">
+        <svg id="sunIcon" viewBox="0 0 24 24" style="display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7;" hidden>
+          <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+        <svg id="moonIcon" viewBox="0 0 24 24" style="display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7;">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main" id="app-main" role="main">
+    <section class="app-module" id="price-list" aria-label="Price List">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">INVENTORY</p>
+        <h1>Price List</h1>
+        <p class="subtitle">Manage and check your grocery product prices.</p>
+      </div>
+      <div class="header-actions">
+        <button class="button button-secondary" id="importProducts" type="button" title="Import CSV (I)">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+          <span class="hidden-sm">Import</span>
+        </button>
+        <button class="button button-secondary" id="printPriceList" type="button" title="Print Price List (P)">
+          <svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>
+          <span class="hidden-sm">Print</span>
+        </button>
+        <button class="button button-primary" id="openAdd" type="button" title="Add Product (N)">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="hidden-sm">Add Product</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="summary-row" aria-label="Inventory summary">
+      <article class="summary-card">
+        <span class="summary-icon total-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-8 2v4"/></svg>
+        </span>
+        <span class="summary-copy"><span>Total products</span><strong id="totalProducts">0</strong></span>
+      </article>
+      <article class="summary-card">
+        <span class="summary-icon category-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 5h7v7H4zM14 5h6v4h-6zM14 12h6v7h-6zM4 15h7v4H4z"/></svg>
+        </span>
+        <span class="summary-copy"><span>Categories</span><strong id="totalCategories">0</strong></span>
+      </article>
+      <article class="summary-card">
+        <span class="summary-icon price-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20m5-16H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </span>
+        <span class="summary-copy"><span>Average price</span><strong id="averagePrice">₱0.00</strong></span>
+      </article>
+      <article class="summary-card">
+        <span class="summary-icon stock-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        </span>
+        <span class="summary-copy"><span>Low Stock</span><strong id="lowStockCount">0</strong></span>
+      </article>
+      <article class="summary-card">
+        <span class="summary-icon value-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20m5-16H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </span>
+        <span class="summary-copy"><span>Inventory Value</span><strong id="inventoryValue">₱0.00</strong></span>
+      </article>
+    </section>
+
+    <section class="products-section" aria-labelledby="productsHeading">
+      <div class="section-heading">
+        <div>
+          <h2 id="productsHeading">All Products</h2>
+          <p>Browse your current grocery price list.</p>
+        </div>
+        <div class="section-tools">
+          <span class="live-indicator"><i></i> Data stored locally</span>
+          <button class="button button-secondary export-button" id="exportProducts" type="button" title="Export CSV (E)">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-field">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="searchInput" type="search" placeholder="Search products... (press /)" autocomplete="off" aria-label="Search products">
+          <kbd>/</kbd>
+        </label>
+        <label class="select-wrap">
+          <span class="sr-only">Filter by category</span>
+          <select id="categoryFilter"><option value="all">All categories</option></select>
+          <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+        </label>
+        <label class="select-wrap sort-wrap">
+          <span class="sr-only">Sort products</span>
+          <select id="sortSelect">
+            <option value="name">Name: A to Z</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="stock-asc">Stock: Low to High</option>
+            <option value="stock-desc">Stock: High to Low</option>
+          </select>
+          <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+        </label>
+        <label class="select-wrap view-wrap">
+          <span class="sr-only">View mode</span>
+          <select id="viewMode">
+            <option value="table">Table</option>
+            <option value="cards">Cards</option>
+          </select>
+          <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+        </label>
+      </div>
+
+      <div class="table-scroll" id="tableView">
+        <table>
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="selectAll" aria-label="Select all products"></th>
+              <th>PRODUCT</th>
+              <th>CATEGORY</th>
+              <th>UNIT</th>
+              <th>STOCK</th>
+              <th>PRICE</th>
+              <th>VALUE</th>
+              <th class="action-heading">ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="productRows"></tbody>
+        </table>
+      </div>
+
+      <div class="cards-view hidden" id="cardsView" role="list" aria-label="Product cards"></div>
+
+      <footer class="table-footer">
+        <div class="bulk-actions hidden" id="bulkActions">
+          <button class="button button-secondary" id="bulkDelete" type="button" disabled>Delete Selected</button>
+          <button class="button button-secondary" id="bulkDuplicate" type="button" disabled>Duplicate</button>
+          <span class="selection-count" id="selectionCount">0 selected</span>
+        </div>
+        <span id="showingCount">Showing 0 products</span>
+        <div class="pagination">
+          <button type="button" id="previousPage" aria-label="Previous page">‹</button>
+          <span id="pageIndicator">1 / 1</span>
+          <button type="button" id="nextPage" aria-label="Next page">›</button>
+        </div>
+      </footer>
+    </section>
+    <p class="page-note">Sample prices only. Update them with your store's current prices. Data is stored on this device in Philippine pesos.</p>
+    </section>
+
+    <section class="shopping-section hidden app-module" id="shopping-list" aria-labelledby="shoppingHeading">
+      <header class="shopping-header">
+        <div>
+          <p class="eyebrow">SHOPPING</p>
+          <h2 id="shoppingHeading">Shopping List <span class="cart-count" id="cartCount">0</span></h2>
+          <p>Idagdag ang mga bibilhin para makita ang kabuuang presyo.</p>
+        </div>
+        <div class="shopping-actions">
+          <button class="button button-secondary print-button" id="printShoppingList" type="button" disabled title="Print (P)">
+            <svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>
+            Print
+          </button>
+          <button class="text-button" id="clearShoppingList" type="button" disabled>Clear list</button>
+        </div>
+      </header>
+      <div id="shoppingItems" class="shopping-items"></div>
+      <footer class="shopping-footer">
+        <span>Total</span>
+        <strong id="shoppingTotal">₱0.00</strong>
+      </footer>
+    </section>
+
+    <section class="stock-section hidden app-module" id="stock-alerts" aria-labelledby="stockHeading">
+      <header class="shopping-header">
+        <div>
+          <p class="eyebrow">ALERTS</p>
+          <h2 id="stockHeading">Low Stock Alerts <span class="cart-count" id="stockAlertCount">0</span></h2>
+          <p>Mga produkto na mababa na ang stock. I-update agad.</p>
+        </div>
+      </header>
+      <div id="stockAlertItems" class="shopping-items"></div>
+      <footer class="shopping-footer">
+        <span>Items needing restock</span>
+        <strong id="stockAlertTotal">0</strong>
+      </footer>
+    </section>
+
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-header">
+        <div><p class="eyebrow">PRODUCT DETAILS</p><h2 id="modalTitle">Add Product</h2></div>
+        <button type="button" class="close-button" id="closeModal" aria-label="Close dialog (Esc)">×</button>
+      </header>
+      <form id="productForm">
+        <input type="hidden" id="editingId">
+        <div class="form-grid">
+          <label class="wide-field">Product name
+            <input id="productName" name="name" required maxlength="100" placeholder="e.g. Bear Brand Fortified" autocomplete="off">
+          </label>
+          <label>Category
+            <input id="productCategory" name="category" required maxlength="40" placeholder="e.g. Dairy" autocomplete="off" list="categorySuggestions">
+            <datalist id="categorySuggestions"></datalist>
+          </label>
+          <label>Unit / size
+            <input id="productUnit" name="unit" required maxlength="40" placeholder="e.g. 300 g" autocomplete="off">
+          </label>
+          <label>Price (PHP)
+            <input id="productPrice" name="price" type="number" min="0" step="0.01" required placeholder="0.00">
+          </label>
+          <label>Stock Quantity
+            <input id="productStock" name="stock" type="number" min="0" step="1" value="0" placeholder="0">
+          </label>
+          <label>Low Stock Threshold
+            <input id="productLowStock" name="lowStock" type="number" min="0" step="1" value="5" placeholder="5">
+          </label>
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <footer class="modal-actions">
+          <button class="button button-secondary" id="cancelModal" type="button">Cancel</button>
+          <button class="button button-primary" type="submit">Save Product</button>
+        </footer>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="importModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="importTitle" style="max-width: 480px;">
+      <header class="modal-header">
+        <div><p class="eyebrow">IMPORT DATA</p><h2 id="importTitle">Import Products from CSV</h2></div>
+        <button type="button" class="close-button" id="closeImportModal" aria-label="Close dialog">×</button>
+      </header>
+      <div class="import-content" style="padding: 0 24px 24px;">
+        <p style="color: var(--muted); font-size: 13px; margin: 0 0 16px;">Select a CSV file with columns: Product, Category, Unit, Price, Stock (optional), Low Stock (optional)</p>
+        <label style="display: block; margin-bottom: 16px;">
+          <input type="file" id="importFile" accept=".csv" style="display: block; width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 8px; font-size: 12px;">
+        </label>
+        <div class="import-preview hidden" id="importPreview" style="max-height: 200px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 16px; font-size: 11px; font-family: monospace;"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button class="button button-secondary" id="cancelImport" type="button">Cancel</button>
+          <button class="button button-primary" id="confirmImport" type="button" disabled>Import Products</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="shortcuts-help hidden" id="shortcutsHelp" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+    <div class="shortcuts-panel">
+      <header>
+        <h3 id="shortcutsTitle">Keyboard Shortcuts</h3>
+        <button class="close-button" id="closeShortcuts" aria-label="Close">×</button>
+      </header>
+      <dl class="shortcuts-list">
+        <dt>/</dt><dd>Focus search</dd>
+        <dt>N</dt><dd>Add new product</dd>
+        <dt>E</dt><dd>Export CSV</dd>
+        <dt>I</dt><dd>Import CSV</dd>
+        <dt>P</dt><dd>Print current view</dd>
+        <dt>T</dt><dd>Toggle dark mode</dd>
+        <dt>1 / 2 / 3</dt><dd>Switch sections</dd>
+        <dt>Esc</dt><dd>Close modal / Clear selection</dd>
+        <dt>← / →</dt><dd>Previous / Next page</dd>
+        <dt>Delete</dt><dd>Delete selected products</dd>
+      </dl>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
